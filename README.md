@@ -18,6 +18,36 @@ In the site's `hugo.toml`:
 theme = "hugo-theme"
 ```
 
+Hugo does not copy `[outputs]`, `[frontmatter]`, `[related]`, or `enableRobotsTXT` from a theme. A consuming site needs at least:
+
+```toml
+enableRobotsTXT = true
+
+[frontmatter]
+  lastmod = ["lastmod", "date", "publishDate"]
+
+[related]
+  includeNewer = true
+  threshold = 0
+  toLower = false
+  [[related.indices]]
+    name = "category"
+    weight = 100
+  [[related.indices]]
+    name = "date"
+    weight = 10
+
+[outputs]
+  home = ["HTML", "Sitemap", "ROBOTS", "BUILDINFO", "SEARCHINDEX"]
+  section = ["HTML", "RSS"]
+
+[mediaTypes]
+  [mediaTypes."text/plain"]
+    suffixes = ["txt"]
+```
+
+The custom output formats themselves (`BUILDINFO`, `SEARCHINDEX`, `ROBOTS`, RSS `feed.xml`) are defined in the theme and do merge.
+
 Put the hero photo in `assets/img/hero.webp` and `assets/img/hero.jpeg`, and the logo in `static/img/logo.svg`. Site files override theme files of the same path.
 
 ## Optional features

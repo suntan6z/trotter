@@ -6,6 +6,30 @@ themesDir = "../.."
 defaultContentLanguage = "en"
 defaultContentLanguageInSubdir = true
 disableKinds = ["taxonomy", "term"]
+enableRobotsTXT = true
+
+# Hugo does not merge [outputs], [frontmatter], or [related] from a theme.
+[frontmatter]
+  lastmod = ["lastmod", "date", "publishDate"]
+
+[related]
+  includeNewer = true
+  threshold = 0
+  toLower = false
+  [[related.indices]]
+    name = "category"
+    weight = 100
+  [[related.indices]]
+    name = "date"
+    weight = 10
+
+[outputs]
+  home = ["HTML", "Sitemap", "ROBOTS", "BUILDINFO", "SEARCHINDEX"]
+  section = ["HTML", "RSS"]
+
+[mediaTypes]
+  [mediaTypes."text/plain"]
+    suffixes = ["txt"]
 
 [markup]
   [markup.goldmark]
