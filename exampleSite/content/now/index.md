@@ -1,6 +1,6 @@
 ---
 title: "Now"
-description: "What this example is up to."
+description: "What Lina is up to."
 type: "now"
 build: { publishResources: false }
 ---

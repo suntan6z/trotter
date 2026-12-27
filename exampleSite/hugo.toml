@@ -1,5 +1,5 @@
 baseURL = "https://example.com"
-title = "Example"
+title = "Lina Morel"
 theme = "trotter"
 themesDir = "../.."
 
@@ -42,7 +42,7 @@ enableRobotsTXT = true
     label = "English"
     weight = 1
     [languages.en.params]
-      description = "An example site using Trotter."
+      description = "Writer and photographer. Cities, trains, and the long way home."
     [languages.en.menus]
       [[languages.en.menus.main]]
         name = "About"
@@ -62,7 +62,10 @@ enableRobotsTXT = true
         weight = 4
 
 [params]
-  author = "Example"
-  email = "hello@example.com"
-  categories = ["Technology", "Personal"]
-  newsletter = false
+  author = "Lina Morel"
+  email = "lina@example.com"
+  categories = ["Travel", "Notes"]
+  quote = "Go far enough on foot and a city starts telling you the truth."
+  quoteAuthor = "Lina Morel"
+  quoteArticle = "why-i-walk-cities"
+  github = "https://github.com/suntan6z/trotter"

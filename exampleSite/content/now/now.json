@@ -1,13 +1,30 @@
 {
-  "updated": "2026-01-15",
-  "intro": { "en": "A short note about what is happening now." },
+  "updated": "2026-12-12",
+  "intro": { "en": "A short note about the work on the desk, and the trips that keep interrupting it." },
   "items": [
     {
       "logo": "icon:pen",
       "url": "/blog/",
       "label": { "en": "Writing" },
-      "text": { "en": "Publishing the first articles on this example site." }
+      "text": { "en": "Finishing a short essay about night trains and the towns they skip." }
+    },
+    {
+      "logo": "icon:camera",
+      "url": "/blog/a-slow-morning-in-porto/",
+      "label": { "en": "Photography" },
+      "text": { "en": "Editing a small Porto set: river light, tiled stairs, the bridge at dusk." }
+    },
+    {
+      "logo": "icon:map-pin",
+      "label": { "en": "Next" },
+      "text": { "en": "A week in Tokyo with no itinerary beyond breakfast and walking." }
     }
   ],
-  "archive": []
+  "archive": [
+    {
+      "year": "2025",
+      "text": { "en": "Lived out of one bag between Porto and Tokyo, and started this notebook in public." },
+      "note": { "en": "The year the site stopped being a draft." }
+    }
+  ]
 }

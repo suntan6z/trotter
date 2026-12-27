@@ -42,34 +42,6 @@
       <p style="color:var(--muted-foreground);margin-top:1rem;font-size:1.05rem;line-height:1.75">{{ .Params.excerpt }}</p>
       {{ end }}
 
-      <!-- Optional partner strip (top, before featured image) -->
-      {{ if and .Site.Params.partnerCategory (eq .Params.category .Site.Params.partnerCategory) }}
-      <div style="margin-top:1.75rem;background:var(--muted);border-radius:0.75rem;padding:1.25rem 1.5rem">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2rem">
-          {{ if .Params.partner_name }}
-          <div style="display:flex;flex-direction:column;align-items:center;gap:0.5rem">
-            <span style="font-size:0.65rem;font-weight:600;text-transform:uppercase;letter-spacing:0.09em;color:var(--muted-foreground)">{{ i18n "partner_organisation" }}</span>
-            <a href="{{ .Params.partner_url | default "#" }}" target="_blank" rel="noopener noreferrer"
-               style="display:flex;flex-direction:column;align-items:center;gap:0.4rem;text-decoration:none;transition:transform 0.2s"
-               onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform=''">
-              {{ with partial "resolve-image-src.html" (dict "page" . "src" .Params.partner_logo_url) }}
-              <img src="{{ . }}" alt="{{ $.Params.partner_name }}" style="height:3rem;width:auto;object-fit:contain" />
-              {{ end }}
-              <span style="font-size:0.75rem;color:var(--muted-foreground)">{{ .Params.partner_name }}</span>
-            </a>
-          </div>
-          <div style="width:1px;height:3rem;background:var(--border);flex-shrink:0"></div>
-          {{ end }}
-          <div style="display:flex;align-items:center;gap:0.75rem">
-            <img src="/img/eufunded.png" alt="{{ i18n "eu_funded_alt" }}" style="height:2.75rem;width:auto" />
-            <p style="font-size:0.72rem;color:var(--muted-foreground);max-width:18rem;line-height:1.5">
-              {{ .Params.eu_funding_text | default (i18n "eu_funding_default") }}
-            </p>
-          </div>
-        </div>
-      </div>
-      {{ end }}
-
       {{ with partial "resolve-image-src.html" (dict "page" . "src" .Params.featured_image) }}
       {{ $big := partial "image-variant.html" (dict "page" $ "src" . "width" 1600) }}
       <img src="{{ with $big }}{{ .RelPermalink }}{{ else }}{{ . }}{{ end }}"{{ with $big }} width="{{ .Width }}" height="{{ .Height }}"{{ end }} alt="" fetchpriority="high" style="width:100%;height:auto;border-radius:0.75rem;margin-top:2rem;box-shadow:0 8px 32px -8px hsl(220 15% 15% / 0.2)" />
@@ -137,41 +109,6 @@
       <span class="sr-only" id="share-status" aria-live="polite"></span>
     </div>
 
-    {{ if .Site.Params.newsletter }}
-    <!-- Newsletter -->
-    <div style="margin-top:3rem;background:var(--card);border:1px solid var(--border);border-radius:1rem;padding:2rem;box-shadow:0 4px 24px -6px hsl(220 15% 15%/0.08)">
-      <div style="display:flex;align-items:center;gap:0.875rem;margin-bottom:1rem">
-        <div style="width:2.5rem;height:2.5rem;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--primary)"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-        </div>
-        <h2 style="font-family:'Fraunces',serif;font-size:1.2rem;font-weight:600;margin:0">{{ i18n "newsletter_heading" }}</h2>
-      </div>
-      <p style="font-size:0.875rem;color:var(--muted-foreground);margin-bottom:1.5rem;line-height:1.6">{{ i18n "newsletter_desc" }}</p>
-      {{- /* Shown once the confirmation email is on its way; the address joins the list only when the link in it is used. */}}
-      <div id="newsletter-sent" role="status" style="display:none;align-items:center;gap:0.5rem;color:var(--primary);font-weight:500">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-        <span>{{ i18n "newsletter_check_inbox" }}</span>
-      </div>
-      {{- /* Proof of work, started when the form is first focused (see "ALTCHA" in static/js/main.js).
-             Outside the form on purpose: inside it the widget would block submitting while it works. */}}
-      <altcha-widget data-for="newsletter-form" display="invisible" auto="off" hidden></altcha-widget>
-      <script type="module" src="/js/altcha/altcha.min.js"></script>
-      <form id="newsletter-form" style="display:flex;gap:0.75rem;flex-wrap:wrap">
-        <!-- honeypot -->
-        <div style="position:absolute;left:-9999px" aria-hidden="true">
-          <input type="text" id="nl-website" name="website" tabindex="-1" autocomplete="off" />
-        </div>
-        <label for="newsletter-email" class="sr-only">{{ i18n "newsletter_email_label" }}</label>
-        <input type="email" id="newsletter-email" class="newsletter-input" placeholder="{{ i18n "email_placeholder" }}" autocomplete="email" required />
-        <button type="submit" id="newsletter-btn" class="btn-primary" style="display:flex;align-items:center;gap:0.5rem">
-          {{ i18n "subscribe" }}
-          <svg id="nl-send-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-        </button>
-      </form>
-      <p id="newsletter-error" class="newsletter-error" role="alert" hidden>{{ i18n "newsletter_error" }}</p>
-
-    </div>
-    {{ end }}
     {{ end }}
   </article>
 

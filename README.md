@@ -17,7 +17,7 @@ The look is warm paper, a wine accent, and two self-hosted typefaces: **Fraunces
 
 The homepage is a front door. The blog is a place to sit with a piece of writing: category filters, a table of contents, related posts, share buttons, and a reading progress bar. Search covers articles and pages.
 
-The extras stay quiet until you want them. A photo gallery with city filters and a lightbox. A Now page. A quote. A résumé button. A newsletter box. English, French, and Italian interface strings, ready to extend.
+The extras stay quiet until you want them. A photo gallery with city filters and a lightbox. A Now page. A quote. A résumé button. English, French, and Italian interface strings, ready to extend.
 
 ## Screenshots
 
@@ -34,6 +34,10 @@ The extras stay quiet until you want them. A photo gallery with city filters and
 ### Article
 
 ![Article page](images/example-article.png)
+
+### Gallery
+
+![Photo gallery](images/example-gallery.png)
 
 ### Now
 
@@ -105,7 +109,7 @@ Site files override theme files of the same path.
 | Greeting and homepage copy | `i18n/en.toml` (`hero_heading`, `hero_intro`) and the matching French and Italian files |
 | Portrait | `assets/img/hero.webp` and `assets/img/hero.jpeg` |
 | Logo | `static/img/logo.svg` and `static/img/footer.svg` |
-| Social links | `params.linkedin`, `params.mastodon`, `params.github`, `params.trakt`, `params.applemusic` |
+| Social links | `params.linkedin`, `params.mastodon`, `params.github` |
 | Blog filters | `params.categories`, using the same English keys as article front matter |
 
 ### Optional features
@@ -116,10 +120,6 @@ Site files override theme files of the same path.
 | Résumé button | `params.resumeUrl` |
 | Gallery | `data/gallery_cities.json` plus headless `content/gallery/<slug>/` bundles |
 | Now page | `content/now/` with `now.json` and `type: "now"` |
-| Newsletter box | `params.newsletter = true` and `params.newsletterEndpoint` |
-| Partner strip | `params.partnerCategory` matching an article's `category` |
-| Contact form | `params.contactEndpoint` |
-| Analytics | `params.litlyxProjectId` and `params.litlyxBrokerHost` |
 | Search-console tags | `params.googleSiteVerification`, `params.bingSiteVerification` |
 
 ## Example site

@@ -1,0 +1,27 @@
+[
+  {
+    "image_url": "/gallery/porto/01.jpg",
+    "caption": "Ribeira, late afternoon.",
+    "alt_text": "Colourful houses along the Douro in Porto"
+  },
+  {
+    "image_url": "/gallery/porto/02.jpg",
+    "caption": "The bridge, just after sunset.",
+    "alt_text": "Dom Luis I Bridge over the Douro at sunset"
+  },
+  {
+    "image_url": "/gallery/tokyo/01.jpg",
+    "caption": "Neon after rain.",
+    "alt_text": "A wet Tokyo street lit by shop signs"
+  },
+  {
+    "image_url": "/gallery/tokyo/02.jpg",
+    "caption": "A quiet lantern, then the city again.",
+    "alt_text": "A red lantern in a narrow Tokyo alley at night"
+  },
+  {
+    "image_url": "/gallery/tokyo/03.jpg",
+    "caption": "Lunch on a side street.",
+    "alt_text": "A small Tokyo restaurant front with bicycles outside"
+  }
+]

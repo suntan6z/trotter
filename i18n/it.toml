@@ -122,14 +122,14 @@ other = "Oh oh, niente da vedere qui!"
 other = "Ancora nessun articolo in questa categoria. Torna presto, oppure dai un'occhiata a tutto il resto che ho scritto."
 [blog_empty_show_all]
 other = "Mostra tutti gli articoli"
+[cat_Travel]
+other = "Viaggi"
+[cat_Notes]
+other = "Note"
 [cat_Technology]
 other = "Tecnologia"
-[cat_Cybersecurity]
-other = "Cybersicurezza"
 [cat_Personal]
 other = "Personale"
-["cat_Erasmus+"]
-other = "Erasmus+"
 [not_yet_translated]
 other = "Non ancora tradotto in %lang%."
 [read_in_lang]

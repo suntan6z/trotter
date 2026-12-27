@@ -190,23 +190,12 @@
   {{- range partial "feeds.html" . }}
   <link rel="alternate" type="application/rss+xml" title="{{ site.Title }} – {{ .label }}" hreflang="{{ .lang }}" href="{{ .url }}" />
   {{- end }}
-  {{- if and (not hugo.IsServer) .Site.Params.litlyxProjectId }}
-  <script defer src="/js/litlyx.js"
-    data-project="{{ .Site.Params.litlyxProjectId }}"
-    data-host="{{ .Site.Params.litlyxBrokerHost }}"
-    data-port="443"
-    data-secure="true"></script>
-  {{- end }}
 </head>
 <body>
   <a href="#main" class="skip-link">{{ i18n "skip_to_content" }}</a>
   {{ partial "header.html" . }}
   <main id="main" tabindex="-1">{{ block "main" . }}{{ end }}</main>
   {{ partial "footer.html" . }}
-  <script>
-    window.FORM_ENDPOINTS = {{ (dict "contact" (.Site.Params.contactEndpoint | default "") "newsletter" (.Site.Params.newsletterEndpoint | default "")) | jsonify | safeJS }};
-    window.SITE_EMAIL = {{ .Site.Params.email | default "" | jsonify | safeJS }};
-  </script>
   <script src="/js/main.js"></script>
 </body>
 </html>

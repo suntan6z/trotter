@@ -63,6 +63,4 @@ enableRobotsTXT = true
     notAlternative = true
 
 [params]
-  categories = ["Technology", "Personal"]
-  newsletter = false
-  partnerCategory = ""
+  categories = ["Travel", "Notes"]
