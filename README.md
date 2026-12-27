@@ -5,7 +5,7 @@
 [![Minimum Hugo Version](https://img.shields.io/static/v1?label=Hugo&message=0.146.0%2B&color=blue&logo=hugo)](https://github.com/gohugoio/hugo/releases)
 [![License](https://img.shields.io/github/license/suntan6z/hugo-theme)](https://github.com/suntan6z/hugo-theme/blob/main/LICENSE)
 
-![hugo-theme homepage](https://raw.githubusercontent.com/suntan6z/hugo-theme/main/images/screenshot.png)
+![hugo-theme homepage](https://raw.githubusercontent.com/suntan6z/hugo-theme/main/images/example-screenshot.png)
 
 [Features](#features) · [Screenshots](#screenshots) · [Installation](#installation) · [Configuration](#configuration) · [Example site](#example-site)
 
@@ -29,19 +29,19 @@ The screenshots are from the example site in this repository. Personal photos an
 
 | Light | Dark |
 | --- | --- |
-| ![Homepage in light mode](https://raw.githubusercontent.com/suntan6z/hugo-theme/main/images/home-light.png) | ![Homepage in dark mode](https://raw.githubusercontent.com/suntan6z/hugo-theme/main/images/home-dark.png) |
+| ![Homepage in light mode](https://raw.githubusercontent.com/suntan6z/hugo-theme/main/images/example-home-light.png) | ![Homepage in dark mode](https://raw.githubusercontent.com/suntan6z/hugo-theme/main/images/example-home-dark.png) |
 
 ### Blog
 
-![Blog list](https://raw.githubusercontent.com/suntan6z/hugo-theme/main/images/blog.png)
+![Blog list](https://raw.githubusercontent.com/suntan6z/hugo-theme/main/images/example-blog.png)
 
 ### Article
 
-![Article page](https://raw.githubusercontent.com/suntan6z/hugo-theme/main/images/article.png)
+![Article page](https://raw.githubusercontent.com/suntan6z/hugo-theme/main/images/example-article.png)
 
 ### Now
 
-![Now page](https://raw.githubusercontent.com/suntan6z/hugo-theme/main/images/now.png)
+![Now page](https://raw.githubusercontent.com/suntan6z/hugo-theme/main/images/example-now.png)
 
 ## Installation
 
