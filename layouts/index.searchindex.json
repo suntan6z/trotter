@@ -1,0 +1,50 @@
+{{- /*
+  /<lang>/search-index.json: what the search modal (partials/header.html) looks
+  through, fetched the first time it opens. Built once per language here instead
+  of being inlined into every page. Plain text throughout; the modal escapes it.
+*/ -}}
+{{- $items := slice -}}
+{{- range where .Site.RegularPages "Section" "blog" -}}
+  {{- /* A stub flagged `untranslated: true` has an empty .Summary, which would
+         render a blank result. Say why instead — the result stays findable and
+         the page it opens explains where to read the article. */ -}}
+  {{- $excerpt := "" -}}
+  {{- if .Params.untranslated -}}
+    {{- $excerpt = replace (i18n "not_yet_translated") "%lang%" site.Language.Label -}}
+  {{- else -}}
+    {{- $excerpt = .Summary | replaceRE "<h[1-6][^>]*>.*?</h[1-6]>" "" | replaceRE "<[^>]+>" "" | htmlUnescape | plainify | truncate 220 -}}
+  {{- end -}}
+  {{- $items = $items | append (dict
+    "title" .Title
+    "url" .Permalink
+    "type" "article"
+    "category" .Params.category
+    "categoryLabel" (partial "category-label.html" .Params.category)
+    "tags" .Params.tags
+    "author" (.Params.author | default site.Title)
+    "date" (.Date | time.Format ":date_medium")
+    "dateISO" (.Date.Format "2006-01-02")
+    "year" (.Date.Format "2006")
+    "wordCount" .WordCount
+    "excerpt" (string $excerpt)
+    "body" (.Plain | htmlUnescape | truncate 8000 "" | string)
+  ) -}}
+{{- end -}}
+{{- range where .Site.RegularPages "Section" "ne" "blog" -}}
+  {{- $items = $items | append (dict
+    "title" .Title
+    "url" .Permalink
+    "type" "page"
+    "category" "Page"
+    "categoryLabel" "Page"
+    "tags" ""
+    "author" site.Title
+    "date" ""
+    "dateISO" ""
+    "year" ""
+    "wordCount" .WordCount
+    "excerpt" (.Summary | plainify | truncate 220 | string)
+    "body" (.Plain | htmlUnescape | truncate 8000 "" | string)
+  ) -}}
+{{- end -}}
+{{- $items | jsonify -}}

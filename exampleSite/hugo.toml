@@ -1,0 +1,44 @@
+baseURL = "https://example.com"
+title = "Example"
+theme = "hugo-theme"
+themesDir = "../.."
+
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = true
+disableKinds = ["taxonomy", "term"]
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
+[languages]
+  [languages.en]
+    locale = "en"
+    label = "English"
+    weight = 1
+    [languages.en.params]
+      description = "An example site using hugo-theme."
+    [languages.en.menus]
+      [[languages.en.menus.main]]
+        name = "About"
+        pageRef = "/about"
+        weight = 1
+      [[languages.en.menus.main]]
+        name = "Now"
+        pageRef = "/now"
+        weight = 2
+      [[languages.en.menus.main]]
+        name = "Blog"
+        pageRef = "/blog"
+        weight = 3
+      [[languages.en.menus.main]]
+        name = "Contact"
+        pageRef = "/contact"
+        weight = 4
+
+[params]
+  author = "Example"
+  email = "hello@example.com"
+  categories = ["Technology", "Personal"]
+  newsletter = false

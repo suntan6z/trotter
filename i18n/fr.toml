@@ -1,0 +1,270 @@
+# Chaînes d'interface en français. Voir i18n/en.toml pour la liste de référence.
+# %city% / %n% sont des marqueurs remplacés au rendu.
+
+# ── Navigation / libellés partagés ───────────────────────────────
+[nav_home]
+other = "Accueil"
+[nav_about]
+other = "À propos"
+[nav_now]
+other = "Maintenant"
+[nav_blog]
+other = "Blog"
+[nav_contact]
+other = "Contact"
+[nav_privacy]
+other = "Politique de confidentialité"
+
+# ── Page d'accueil ───────────────────────────────────────────────
+[hero_heading]
+other = "Salut !"
+[hero_intro]
+other = "Bienvenue. Lisez quelques articles, parcourez les photos, et écrivez-moi si vous voulez laisser un commentaire."
+[hero_intro2]
+other = ""
+[view_resume]
+other = "Voir le CV"
+[get_in_touch]
+other = "Me contacter"
+[read_article]
+other = "Lire l'article →"
+[gallery_best_of]
+other = "Le meilleur de"
+[gallery_subtitle]
+other = "Une collection de photos."
+[latest_articles]
+other = "Derniers articles"
+[latest_articles_sub]
+other = "Textes récents"
+[browse_all]
+other = "Voir tous les articles →"
+[cta_heading]
+other = "Restons en contact"
+[cta_text]
+other = "Je suis toujours partant pour discuter de nouveaux projets, d'idées créatives ou d'occasions de prendre part à quelque chose de formidable."
+[say_hello]
+other = "Dire bonjour →"
+[photos_coming_soon]
+other = "Photos bientôt disponibles"
+[gallery_empty_msg]
+other = "Je n'ai pas encore mis en ligne mes photos de %city% — revenez plus tard !"
+[photo_alt]
+other = "Photo de %city%"
+[gallery_viewer]
+other = "Visionneuse de photos"
+[photo_previous]
+other = "Photo précédente"
+[photo_next]
+other = "Photo suivante"
+[loading_original]
+other = "Chargement en pleine résolution…"
+[download_original]
+other = "Télécharger l'original"
+
+# ── Article de blog ──────────────────────────────────────────────
+[back_to_blog]
+other = "Retour au blog"
+[min_read]
+other = "min de lecture"
+[project_website]
+other = "Site du projet"
+[share]
+other = "Partager"
+[share_on]
+other = "Partager sur"
+[copy_link]
+other = "Copier le lien"
+[link_copied]
+other = "Lien copié"
+[share_more]
+other = "Plus…"
+[partner_organisation]
+other = "Organisation partenaire"
+[eu_funded_alt]
+other = "Cofinancé par l'Union européenne"
+[eu_funding_default]
+other = "Cofinancé par l'Union européenne dans le cadre du programme Erasmus+."
+[newsletter_heading]
+other = "Abonnez-vous à ma newsletter"
+[newsletter_desc]
+other = "Soyez informé·e dès que je publie de nouveaux articles sur la technologie, la politique européenne et mes réflexions personnelles. Pas de spam, désabonnement à tout moment."
+[newsletter_check_inbox]
+other = "Presque terminé ! Consultez votre boîte mail et cliquez sur le lien du message pour confirmer."
+[email_placeholder]
+other = "votre@email.com"
+[newsletter_email_label]
+other = "Adresse e-mail"
+[newsletter_error]
+other = "Une erreur est survenue. Réessayez dans un instant."
+[subscribe]
+other = "S'abonner"
+[subscribing]
+other = "Abonnement… "
+[nav_previous]
+other = "Précédent"
+[nav_next]
+other = "Suivant"
+[on_this_page]
+other = "Sur cette page"
+[related_articles]
+other = "À lire aussi"
+
+# ── Liste du blog / catégories ───────────────────────────────────
+[blog_heading]
+other = "Blog"
+[blog_subtitle]
+other = "Réflexions sur la technologie, la politique européenne, la cybersécurité et des sujets plus personnels."
+[filter_all]
+other = "Tous"
+[blog_empty_title]
+other = "Oh oh, rien à voir ici !"
+[blog_empty_text]
+other = "Aucun article dans cette catégorie pour l'instant. Revenez bientôt, ou jetez un œil à tout ce que j'ai écrit d'autre."
+[blog_empty_show_all]
+other = "Voir tous les articles"
+[cat_Technology]
+other = "Technologie"
+[cat_Cybersecurity]
+other = "Cybersécurité"
+[cat_Personal]
+other = "Personnel"
+["cat_Erasmus+"]
+other = "Erasmus+"
+[not_yet_translated]
+other = "Pas encore traduit en %lang%."
+[read_in_lang]
+other = "Lire en %lang% →"
+[untranslated_heading]
+other = "Pas encore disponible en français"
+[untranslated_body]
+other = "Cet article n'a pas encore été traduit en %lang%. Vous pouvez lire la version originale dans une autre langue ci-dessous."
+[untranslated_card_note]
+other = "Disponible en %langs%"
+
+# ── Fenêtre de recherche ─────────────────────────────────────────
+[search]
+other = "Rechercher"
+[toggle_menu]
+other = "Ouvrir le menu"
+[search_placeholder]
+other = "Rechercher articles et pages…"
+[advanced_filters]
+other = "Filtres avancés"
+[filters]
+other = "Filtres"
+[esc]
+other = "Échap"
+[filter_category]
+other = "Catégorie"
+[published_between]
+other = "Publié entre"
+[any_year]
+other = "Toutes les années"
+[read_time_label]
+other = "Temps de lecture"
+[rt_any]
+other = "Toutes durées"
+[rt_short]
+other = "Moins de 5 min"
+[rt_medium]
+other = "5 – 15 min"
+[rt_long]
+other = "15+ min"
+[clear_all]
+other = "Tout effacer"
+[pages]
+other = "Pages"
+[results]
+other = "Résultats"
+[recent_articles]
+other = "Articles récents"
+[no_results]
+other = "Aucun résultat pour"
+[with_filters]
+other = "avec les filtres actuels"
+[did_you_mean]
+other = "Vouliez-vous dire"
+[clear_all_filters]
+other = "Effacer tous les filtres"
+[showing_of]
+other = "Affichage de 8 sur %n% — affinez votre recherche ou vos filtres pour réduire la liste"
+[filter_active_one]
+other = "filtre actif"
+[filter_active_many]
+other = "filtres actifs"
+[no_filters_active]
+other = "Aucun filtre actif"
+[tag_category]
+other = "Catégorie"
+[tag_year]
+other = "Année"
+[tag_read]
+other = "Lecture"
+[year_any]
+other = "toutes"
+[rt_tag_short]
+other = "< 5 min"
+[rt_tag_medium]
+other = "5–15 min"
+[rt_tag_long]
+other = "15+ min"
+[count_of]
+other = "sur"
+
+# ── Pied de page ─────────────────────────────────────────────────
+[quick_links]
+other = "Liens rapides"
+[connect]
+other = "Réseaux"
+[rights_reserved]
+other = "Tous droits réservés."
+[powered_by]
+other = "Propulsé par"
+[rss_feed]
+other = "Flux RSS"
+[rss_title]
+other = "Suivre avec un lecteur RSS"
+[rss_intro]
+other = "Recevez les nouveaux articles dans l'application que vous utilisez déjà pour lire vos flux, sans compte et sans algorithme."
+[rss_open_app]
+other = "Ouvrir dans mon application RSS"
+[rss_not_opened]
+other = "Rien ne s'est ouvert ? Votre appareil n'a peut-être aucune application RSS qui gère les liens de flux. Choisissez une des options ci-dessous."
+[rss_web_readers]
+other = "Ou utilisez un lecteur web"
+[rss_copy]
+other = "Copier l'adresse du flux"
+[rss_copied]
+other = "Copié"
+[rss_raw]
+other = "Voir le flux brut"
+[rss_close]
+other = "Fermer"
+[rss_channel_title]
+other = "Blog (Français)"
+[rss_language]
+other = "Langue des articles"
+
+# ── Divers ───────────────────────────────────────────────────────
+[toggle_dark_mode]
+other = "Basculer le mode sombre"
+[change_language]
+other = "Changer de langue"
+[skip_to_content]
+other = "Aller au contenu"
+[close]
+other = "Fermer"
+[og_locale]
+other = "fr_FR"
+[job_title]
+other = "Défenseur de la tech & développeur"
+
+# ── Now page (layouts/now/single.html) ───────────────────────────
+[now_heading]
+other = "Ce que je fais en ce moment"
+[now_updated]
+other = "Mis à jour en"
+[now_archive]
+other = "Les années d’avant"
+[now_about]
+other = "Ceci est une [now page](https://nownownow.com/about), une idée de [Derek Sivers](https://sive.rs/now). Mise à jour dès que quelque chose change — donc, de temps en temps."

@@ -1,0 +1,271 @@
+# English UI strings. Keys are shared across templates; see i18n/fr.toml and
+# i18n/it.toml for the translations. %city% / %n% are placeholders replaced at
+# render time (server-side via `replace`, client-side via String.replace).
+
+# ── Navigation / shared link labels ──────────────────────────────
+[nav_home]
+other = "Home"
+[nav_about]
+other = "About"
+[nav_now]
+other = "Now"
+[nav_blog]
+other = "Blog"
+[nav_contact]
+other = "Contact"
+[nav_privacy]
+other = "Privacy Policy"
+
+# ── Homepage ─────────────────────────────────────────────────────
+[hero_heading]
+other = "Hey there!"
+[hero_intro]
+other = "Welcome. Read a few articles, look through the pictures, and get in touch if you want to share feedback."
+[hero_intro2]
+other = ""
+[view_resume]
+other = "View Résumé"
+[get_in_touch]
+other = "Get in touch"
+[read_article]
+other = "Read the article →"
+[gallery_best_of]
+other = "Best of"
+[gallery_subtitle]
+other = "A curated photo collection."
+[latest_articles]
+other = "Latest Articles"
+[latest_articles_sub]
+other = "Recent writing"
+[browse_all]
+other = "Browse all articles →"
+[cta_heading]
+other = "Let's Connect"
+[cta_text]
+other = "Always open to a conversation."
+[say_hello]
+other = "Say hello →"
+[photos_coming_soon]
+other = "Photos coming soon"
+[gallery_empty_msg]
+other = "No %city% photos yet — check back later."
+[photo_alt]
+other = "%city% photo"
+[gallery_viewer]
+other = "Photo viewer"
+[photo_previous]
+other = "Previous photo"
+[photo_next]
+other = "Next photo"
+[loading_original]
+other = "Loading full resolution…"
+[download_original]
+other = "Download original"
+
+# ── Blog post ────────────────────────────────────────────────────
+[back_to_blog]
+other = "Back to Blog"
+[min_read]
+other = "min read"
+[project_website]
+other = "Project website"
+[share]
+other = "Share"
+[share_on]
+other = "Share on"
+[copy_link]
+other = "Copy link"
+[link_copied]
+other = "Link copied"
+[share_more]
+other = "More…"
+[partner_organisation]
+other = "Partner organisation"
+[eu_funded_alt]
+other = "Co-funded by the European Union"
+[eu_funding_default]
+other = "Co-funded by the European Union."
+[newsletter_heading]
+other = "Subscribe to my Newsletter"
+[newsletter_desc]
+other = "Get notified when new articles are published. No spam, unsubscribe anytime."
+[newsletter_check_inbox]
+other = "Almost there! Check your inbox and click the link in the email to confirm."
+[email_placeholder]
+other = "your@email.com"
+[newsletter_email_label]
+other = "Email address"
+[newsletter_error]
+other = "Something went wrong. Please try again in a moment."
+[subscribe]
+other = "Subscribe"
+[subscribing]
+other = "Subscribing… "
+[nav_previous]
+other = "Previous"
+[nav_next]
+other = "Next"
+[on_this_page]
+other = "On this page"
+[related_articles]
+other = "Keep reading"
+
+# ── Blog list / categories ───────────────────────────────────────
+[blog_heading]
+other = "Blog"
+[blog_subtitle]
+other = "Articles"
+[filter_all]
+other = "All"
+[blog_empty_title]
+other = "Oh oh, nothing to see here!"
+[blog_empty_text]
+other = "No articles in this category yet. Check back soon, or browse everything else."
+[blog_empty_show_all]
+other = "Show all articles"
+[cat_Technology]
+other = "Technology"
+[cat_Cybersecurity]
+other = "Cybersecurity"
+[cat_Personal]
+other = "Personal"
+["cat_Erasmus+"]
+other = "Erasmus+"
+[not_yet_translated]
+other = "Not yet translated into %lang%."
+[read_in_lang]
+other = "Read in %lang% →"
+[untranslated_heading]
+other = "Not available in English yet"
+[untranslated_body]
+other = "This article hasn't been translated into %lang% yet. You can read the original version in another language below."
+[untranslated_card_note]
+other = "Available in %langs%"
+
+# ── Search modal ─────────────────────────────────────────────────
+[search]
+other = "Search"
+[toggle_menu]
+other = "Toggle menu"
+[search_placeholder]
+other = "Search articles and pages…"
+[advanced_filters]
+other = "Advanced filters"
+[filters]
+other = "Filters"
+[esc]
+other = "Esc"
+[filter_category]
+other = "Category"
+[published_between]
+other = "Published between"
+[any_year]
+other = "Any year"
+[read_time_label]
+other = "Read time"
+[rt_any]
+other = "Any length"
+[rt_short]
+other = "Under 5 min"
+[rt_medium]
+other = "5 – 15 min"
+[rt_long]
+other = "15+ min"
+[clear_all]
+other = "Clear all"
+[pages]
+other = "Pages"
+[results]
+other = "Results"
+[recent_articles]
+other = "Recent articles"
+[no_results]
+other = "No results match"
+[with_filters]
+other = "with the current filters"
+[did_you_mean]
+other = "Did you mean"
+[clear_all_filters]
+other = "Clear all filters"
+[showing_of]
+other = "Showing 8 of %n% — refine your search or filters to narrow down"
+[filter_active_one]
+other = "filter active"
+[filter_active_many]
+other = "filters active"
+[no_filters_active]
+other = "No filters active"
+[tag_category]
+other = "Category"
+[tag_year]
+other = "Year"
+[tag_read]
+other = "Read"
+[year_any]
+other = "any"
+[rt_tag_short]
+other = "< 5 min"
+[rt_tag_medium]
+other = "5–15 min"
+[rt_tag_long]
+other = "15+ min"
+[count_of]
+other = "of"
+
+# ── Footer ───────────────────────────────────────────────────────
+[quick_links]
+other = "Quick Links"
+[connect]
+other = "Connect"
+[rights_reserved]
+other = "All rights reserved."
+[powered_by]
+other = "Powered by"
+[rss_feed]
+other = "RSS Feed"
+[rss_title]
+other = "Follow with an RSS reader"
+[rss_intro]
+other = "Get new articles in the app you already use to read feeds, with no account and no algorithm."
+[rss_open_app]
+other = "Open in my RSS app"
+[rss_not_opened]
+other = "Nothing opened? Your device may have no RSS app that handles feed links. Pick one of the options below."
+[rss_web_readers]
+other = "Or use a web reader"
+[rss_copy]
+other = "Copy the feed address"
+[rss_copied]
+other = "Copied"
+[rss_raw]
+other = "View the raw feed"
+[rss_close]
+other = "Close"
+[rss_channel_title]
+other = "Blog (English)"
+[rss_language]
+other = "Language of the articles"
+
+# ── Misc ─────────────────────────────────────────────────────────
+[toggle_dark_mode]
+other = "Toggle dark mode"
+[change_language]
+other = "Change language"
+[skip_to_content]
+other = "Skip to content"
+[close]
+other = "Close"
+[og_locale]
+other = "en_US"
+[job_title]
+other = "Writer"
+
+# ── Now page (layouts/now/single.html) ───────────────────────────
+[now_heading]
+other = "What I'm up to now"
+[now_updated]
+other = "Last updated"
+[now_archive]
+other = "The years before"
+[now_about]
+other = "This is a [now page](https://nownownow.com/about), an idea from [Derek Sivers](https://sive.rs/now). Updated whenever something changes — so, occasionally."

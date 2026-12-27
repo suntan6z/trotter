@@ -1,0 +1,78 @@
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="/img/footer.svg" alt="" aria-hidden="true" width="662" height="385" style="height:3.5rem;width:auto;display:block" />
+        <p style="margin-top:0.75rem">{{ .Site.Params.description }}</p>
+      </div>
+
+      <div>
+        <p class="footer-h">{{ i18n "quick_links" }}</p>
+        <ul class="footer-nav">
+          <li><a href="{{ "/" | relLangURL }}">{{ i18n "nav_home" }}</a></li>
+          <li><a href="{{ "/about/" | relLangURL }}">{{ i18n "nav_about" }}</a></li>
+          <li><a href="{{ "/now/" | relLangURL }}">{{ i18n "nav_now" }}</a></li>
+          <li><a href="{{ "/blog/" | relLangURL }}">{{ i18n "nav_blog" }}</a></li>
+          <li><a href="{{ "/contact/" | relLangURL }}">{{ i18n "nav_contact" }}</a></li>
+          <li><a href="{{ "/privacy-policy/" | relLangURL }}">{{ i18n "nav_privacy" }}</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer-h">{{ i18n "connect" }}</p>
+        <div class="connect-row">
+          {{- /* Profile links. The URLs live in hugo.toml [params] and are edited from
+                 the portal's Settings; an empty one hides its icon. Keys are
+                 lowercase here because Hugo lowercases param names (appleMusic). */}}
+          {{- $socials := slice
+            (dict "key" "linkedin" "label" "LinkedIn" "brand" "#0077B5")
+            (dict "key" "mastodon" "label" "Mastodon" "brand" "#6364FF" "rel" "me")
+            (dict "key" "github" "label" "GitHub" "brand" "#181717")
+            (dict "key" "trakt" "label" "Trakt" "brand" "#ED1C24")
+            (dict "key" "applemusic" "label" "Apple Music" "brand" "#FA243C")
+          }}
+          {{- range $s := $socials }}
+          {{- with index site.Params $s.key }}
+          <a href="{{ . }}" target="_blank" rel="{{ with $s.rel }}{{ . }} {{ end }}noopener noreferrer" class="connect-btn" title="{{ $s.label }}" aria-label="{{ $s.label }}" style="--brand: {{ $s.brand | safeCSS }}">
+            {{ partial "social-icon.html" $s.key }}
+          </a>
+          {{- end }}
+          {{- end }}
+          <!-- RSS -->
+          <a href="{{ "/blog/feed.xml" | relLangURL }}" class="connect-btn" data-rss-open title="{{ i18n "rss_feed" }}" aria-label="{{ i18n "rss_feed" }}" style="--brand: #FFA500">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.503 20.752c0 1.794-1.456 3.248-3.251 3.248-1.796 0-3.252-1.454-3.252-3.248 0-1.794 1.456-3.248 3.252-3.248 1.795 0 3.251 1.454 3.251 3.248zm-6.503-12.572v4.811c6.05.062 10.96 4.966 11.022 11.009h4.817c-.062-8.742-7.098-15.783-15.839-15.82zm0-8.18v4.819c12.032.062 21.823 9.851 21.884 21.88h4.816c-.062-14.724-11.978-26.647-26.7-26.699z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© {{ now.Year }} {{ .Site.Title }}. {{ i18n "rights_reserved" }} · {{ i18n "powered_by" }} <a href="https://gohugo.io" target="_blank" rel="noopener noreferrer" class="hugo-credit">Hugo</a></p>
+    </div>
+  </div>
+</footer>
+
+{{- /* Opened by static/js/main.js when the RSS button is clicked. Without JavaScript the button is a plain link to the raw feed. */ -}}
+<dialog id="rss-dialog" class="rss-dialog" aria-labelledby="rss-title">
+  <h2 id="rss-title">{{ i18n "rss_title" }}</h2>
+  <p>{{ i18n "rss_intro" }}</p>
+  <fieldset class="rss-langs">
+    <legend>{{ i18n "rss_language" }}</legend>
+    {{- range partial "feeds.html" . }}
+    <label><input type="radio" name="rss-lang" value="{{ .url }}"{{ if .current }} checked{{ end }}> {{ .label }}</label>
+    {{- end }}
+  </fieldset>
+  <a class="btn-primary rss-open" id="rss-open-app" href="#">{{ i18n "rss_open_app" }}</a>
+  <p class="rss-hint" id="rss-hint" hidden>{{ i18n "rss_not_opened" }}</p>
+  <p class="rss-sub">{{ i18n "rss_web_readers" }}</p>
+  <div class="rss-readers">
+    <a href="#" id="rss-feedly" target="_blank" rel="noopener noreferrer">Feedly</a>
+    <a href="#" id="rss-inoreader" target="_blank" rel="noopener noreferrer">Inoreader</a>
+    <a href="#" id="rss-newsblur" target="_blank" rel="noopener noreferrer">NewsBlur</a>
+  </div>
+  <div class="rss-row">
+    <button type="button" class="btn-outline" id="rss-copy" data-copied="{{ i18n "rss_copied" }}">{{ i18n "rss_copy" }}</button>
+    <a href="#" id="rss-raw">{{ i18n "rss_raw" }}</a>
+  </div>
+  <button type="button" class="rss-close" id="rss-close" aria-label="{{ i18n "rss_close" }}">×</button>
+</dialog>

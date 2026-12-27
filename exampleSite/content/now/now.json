@@ -1,0 +1,13 @@
+{
+  "updated": "2026-01-15",
+  "intro": { "en": "A short note about what is happening now." },
+  "items": [
+    {
+      "logo": "icon:pen",
+      "url": "/blog/",
+      "label": { "en": "Writing" },
+      "text": { "en": "Publishing the first articles on this example site." }
+    }
+  ],
+  "archive": []
+}

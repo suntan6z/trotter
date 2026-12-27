@@ -1,0 +1,68 @@
+# Defaults merged into any site that uses this theme.
+# A site's own hugo.toml wins for the same keys.
+
+disableKinds = ["taxonomy", "term"]
+
+[frontmatter]
+  lastmod = ["lastmod", "date", "publishDate"]
+
+[related]
+  includeNewer = true
+  threshold = 0
+  toLower = false
+  [[related.indices]]
+    name = "category"
+    weight = 100
+  [[related.indices]]
+    name = "date"
+    weight = 10
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 2
+  [markup.highlight]
+    style = "github"
+
+enableRobotsTXT = true
+
+[outputs]
+  home = ["HTML", "Sitemap", "ROBOTS", "BUILDINFO", "SEARCHINDEX"]
+  section = ["HTML", "RSS"]
+
+[mediaTypes]
+  [mediaTypes."text/plain"]
+    suffixes = ["txt"]
+
+[outputFormats]
+  [outputFormats.RSS]
+    mediaType = "application/rss+xml"
+    baseName = "feed"
+    rel = "alternate"
+    isPlainText = false
+    isHTML = false
+    noUgly = true
+    permalinkable = false
+  [outputFormats.ROBOTS]
+    mediaType = "text/plain"
+    baseName = "robots"
+    isPlainText = true
+    notAlternative = true
+  [outputFormats.BUILDINFO]
+    mediaType = "application/json"
+    baseName = "build-info"
+    isPlainText = true
+    notAlternative = true
+  [outputFormats.SEARCHINDEX]
+    mediaType = "application/json"
+    baseName = "search-index"
+    isPlainText = true
+    notAlternative = true
+
+[params]
+  categories = ["Technology", "Personal"]
+  newsletter = false
+  partnerCategory = ""

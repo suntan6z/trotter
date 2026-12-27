@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Lang }}">
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  {{- /* Hero image: optimised WebP for on-page use, JPEG for social sharing. Optional. */ -}}
+  {{- $heroWebp := false -}}
+  {{- $heroOg := false -}}
+  {{- with resources.Get "img/hero.webp" }}{{ $heroWebp = .Resize "640x webp q82" }}{{ end -}}
+  {{- with resources.Get "img/hero.jpeg" }}{{ $heroOg = .Resize "640x jpg q85" }}{{ end -}}
+
+  {{- /* Per-page social image: article image if available, else the logo */ -}}
+  {{- $ogImage := "/img/logo-og.png" | absURL -}}
+  {{- $ogWidth := 1200 -}}
+  {{- $ogHeight := 630 -}}
+  {{- if and .IsPage (eq .Section "blog") -}}
+    {{- $thumb := partial "resolve-thumb.html" (dict "page" .) -}}
+    {{- if $thumb -}}
+      {{- /* 1200px JPEG: what every link-preview scraper accepts, and well under
+             Facebook's 8 MB cap that some original photos exceed. */ -}}
+      {{- with partial "image-variant.html" (dict "page" . "src" $thumb "width" 1200 "format" "jpg") -}}
+        {{- $ogImage = .Permalink -}}
+        {{- $ogWidth = .Width -}}
+        {{- $ogHeight = .Height -}}
+      {{- else -}}
+        {{- $ogImage = absURL $thumb -}}
+        {{- $ogWidth = "" -}}
+        {{- $ogHeight = "" -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  <!-- Title -->
+  <title>{{ if .IsHome }}{{ i18n "nav_home" }} | {{ .Site.Title }}{{ else if gt (len .Title) 40 }}{{ .Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
+
+  {{- with .Site.Params.googleSiteVerification }}
+  <meta name="google-site-verification" content="{{ . }}" />
+  {{- end }}
+  {{- with .Site.Params.bingSiteVerification }}
+  <meta name="msvalidate.01" content="{{ . }}" />
+  {{- end }}
+
+  <!-- Core meta -->
+  <meta name="description" content="{{ if .Description }}{{ .Description }}{{ else }}{{ .Site.Params.description }}{{ end }}" />
+  <meta name="author" content="{{ .Site.Params.author }}" />
+  <link rel="icon" href="/img/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/img/favicon.svg" />
+  <link rel="icon" type="image/png" href="/img/favicon.png" />
+  <link rel="apple-touch-icon" href="/img/apple-touch.png" />
+  {{- /* An `untranslated: true` stub has no body of its own — it only points at
+         the language where the article can be read. Keep it out of the index and
+         point the canonical at that real version, so it isn't treated as thin or
+         duplicate content. */ -}}
+  {{- $canonical := .Permalink -}}
+  {{- if .Params.untranslated -}}
+    {{- range .AllTranslations -}}
+      {{- if not .Params.untranslated -}}{{- $canonical = .Permalink -}}{{- end -}}
+    {{- end }}
+  <meta name="robots" content="noindex, follow" />
+  {{- end }}
+  {{- /* Utility pages (e.g. the newsletter confirmation) are not for search results. */}}
+  {{- if .Params.noindex }}
+  <meta name="robots" content="noindex, follow" />
+  {{- end }}
+  <link rel="canonical" href="{{ $canonical }}" />
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+
+  <!-- hreflang alternates for each available translation (+ x-default → English).
+       `untranslated: true` stubs are skipped — advertising an empty page as the
+       alternate for a language is worse than advertising no alternate at all. -->
+  {{- range .AllTranslations }}{{ if not .Params.untranslated }}
+  <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}" />
+  {{- end }}{{ end }}
+  {{- range .AllTranslations }}{{ if and (eq .Language.Lang "en") (not .Params.untranslated) }}
+  <link rel="alternate" hreflang="x-default" href="{{ .Permalink }}" />
+  {{- end }}{{ end }}
+
+  <!-- Open Graph -->
+  <meta property="og:site_name" content="{{ .Site.Title }}" />
+  {{- $ogLocales := dict "en" "en_US" "fr" "fr_FR" "it" "it_IT" }}
+  <meta property="og:locale" content="{{ index $ogLocales .Site.Language.Lang | default "en_US" }}" />
+  {{- range .Translations }}
+  <meta property="og:locale:alternate" content="{{ index $ogLocales .Language.Lang | default "en_US" }}" />
+  {{- end }}
+  <meta property="og:title" content="{{ if .IsHome }}{{ i18n "nav_home" }} | {{ .Site.Title }}{{ else }}{{ .Title }}{{ end }}" />
+  <meta property="og:description" content="{{ if .Description }}{{ .Description }}{{ else }}{{ .Site.Params.description }}{{ end }}" />
+  <meta property="og:url" content="{{ .Permalink }}" />
+  <meta property="og:image" content="{{ $ogImage }}" />
+  {{ if $ogWidth -}}
+  <meta property="og:image:width" content="{{ $ogWidth }}" />
+  <meta property="og:image:height" content="{{ $ogHeight }}" />
+  {{- end }}
+  {{ if and .IsPage (eq .Section "blog") -}}
+  <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}" />
+  <meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}" />
+  <meta property="article:author" content="{{ .Site.Params.author }}" />
+  <meta property="article:section" content="{{ .Params.category }}" />
+  {{- else }}
+  <meta property="og:type" content="{{ if .IsHome }}website{{ else }}website{{ end }}" />
+  {{- end }}
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{ if .IsHome }}{{ i18n "nav_home" }} | {{ .Site.Title }}{{ else }}{{ .Title }}{{ end }}" />
+  <meta name="twitter:description" content="{{ if .Description }}{{ .Description }}{{ else }}{{ .Site.Params.description }}{{ end }}" />
+  <meta name="twitter:image" content="{{ $ogImage }}" />
+
+  <!-- Preload hero image on homepage for LCP -->
+  {{ if and .IsHome $heroWebp -}}
+  <link rel="preload" as="image" type="image/webp" href="{{ $heroWebp.RelPermalink }}" fetchpriority="high" />
+  {{- end }}
+
+  <!-- JSON-LD structured data -->
+  {{ if .IsHome -}}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "url": "{{ .Site.Home.Permalink }}",
+        "name": {{ .Site.Title | jsonify | safeJS }},
+        "description": {{ .Site.Params.description | jsonify | safeJS }},
+        "inLanguage": {{ .Site.Language.Lang | jsonify | safeJS }}
+      },
+      {
+        "@type": "Person",
+        "name": {{ .Site.Title | jsonify | safeJS }},
+        "url": "{{ .Site.Home.Permalink }}",
+        "image": "{{ with $heroOg }}{{ .Permalink }}{{ else }}{{ $ogImage }}{{ end }}",
+        "sameAs": {{ $sameAs := slice }}{{ with .Site.Params.linkedin }}{{ $sameAs = $sameAs | append . }}{{ end }}{{ with .Site.Params.mastodon }}{{ $sameAs = $sameAs | append . }}{{ end }}{{ $sameAs | jsonify | safeJS }},
+        "jobTitle": {{ i18n "job_title" | jsonify | safeJS }}
+      }
+    ]
+  }
+  </script>
+  {{- else if and .IsPage (eq .Section "blog") -}}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": {{ .Title | jsonify | safeJS }},
+    "description": {{ if .Description }}{{ .Description | jsonify | safeJS }}{{ else }}{{ .Summary | plainify | jsonify | safeJS }}{{ end }},
+    "datePublished": "{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}",
+    "dateModified": "{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}",
+    "url": "{{ .Permalink }}",
+    "mainEntityOfPage": "{{ .Permalink }}",
+    "image": "{{ $ogImage }}",
+    "articleSection": {{ .Params.category | jsonify | safeJS }},
+    "inLanguage": {{ .Site.Language.Lang | jsonify | safeJS }},
+    "author": {
+      "@type": "Person",
+      "name": {{ .Site.Title | jsonify | safeJS }},
+      "url": "{{ .Site.BaseURL }}"
+    },
+    "publisher": {
+      "@type": "Person",
+      "name": {{ .Site.Title | jsonify | safeJS }},
+      "url": "{{ .Site.BaseURL }}"
+    },
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": {{ i18n "nav_home" | jsonify | safeJS }}, "item": "{{ .Site.Home.Permalink }}" },
+        { "@type": "ListItem", "position": 2, "name": {{ i18n "nav_blog" | jsonify | safeJS }}, "item": "{{ with .Site.GetPage "/blog" }}{{ .Permalink }}{{ end }}" },
+        { "@type": "ListItem", "position": 3, "name": {{ .Title | jsonify | safeJS }}, "item": "{{ .Permalink }}" }
+      ]
+    }
+  }
+  </script>
+  {{- end }}
+
+  <!-- Self-hosted fonts (no third-party requests) -->
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/dmsans-400-normal-latin.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-600-normal-latin.woff2" crossorigin />
+  <link rel="stylesheet" href="/css/main.css" />
+  {{- /* One feed per language, this page's first: a reader that finds feeds on its own sees all three. */}}
+  {{- range partial "feeds.html" . }}
+  <link rel="alternate" type="application/rss+xml" title="{{ site.Title }} – {{ .label }}" hreflang="{{ .lang }}" href="{{ .url }}" />
+  {{- end }}
+  {{- if and (not hugo.IsServer) .Site.Params.litlyxProjectId }}
+  <script defer src="/js/litlyx.js"
+    data-project="{{ .Site.Params.litlyxProjectId }}"
+    data-host="{{ .Site.Params.litlyxBrokerHost }}"
+    data-port="443"
+    data-secure="true"></script>
+  {{- end }}
+</head>
+<body>
+  <a href="#main" class="skip-link">{{ i18n "skip_to_content" }}</a>
+  {{ partial "header.html" . }}
+  <main id="main" tabindex="-1">{{ block "main" . }}{{ end }}</main>
+  {{ partial "footer.html" . }}
+  <script>
+    window.FORM_ENDPOINTS = {{ (dict "contact" (.Site.Params.contactEndpoint | default "") "newsletter" (.Site.Params.newsletterEndpoint | default "")) | jsonify | safeJS }};
+    window.SITE_EMAIL = {{ .Site.Params.email | default "" | jsonify | safeJS }};
+  </script>
+  <script src="/js/main.js"></script>
+</body>
+</html>
