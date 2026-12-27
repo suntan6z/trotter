@@ -1,6 +1,10 @@
 # Defaults merged into any site that uses this theme.
 # A site's own hugo.toml wins for the same keys.
 
+[module]
+  [module.hugoVersion]
+    min = "0.146.0"
+
 disableKinds = ["taxonomy", "term"]
 
 [frontmatter]

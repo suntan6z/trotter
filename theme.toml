@@ -1,6 +1,6 @@
 name = "Trotter"
 license = "MIT"
-licenselink = "LICENSE"
+licenselink = "https://github.com/suntan6z/trotter/blob/main/LICENSE"
 description = "A personal site theme: a portrait homepage, a blog made for reading, optional gallery and Now page, search, dark mode, and a multilingual UI."
 homepage = "https://github.com/suntan6z/trotter"
 tags = ["blog", "personal", "multilingual"]

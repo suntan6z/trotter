@@ -5,7 +5,7 @@
 [![Minimum Hugo Version](https://img.shields.io/static/v1?label=Hugo&message=0.146.0%2B&color=blue&logo=hugo)](https://github.com/gohugoio/hugo/releases)
 [![License](https://img.shields.io/github/license/suntan6z/trotter)](https://github.com/suntan6z/trotter/blob/main/LICENSE)
 
-![Trotter homepage](images/example-screenshot.png)
+![Trotter homepage](https://raw.githubusercontent.com/suntan6z/trotter/main/images/example-screenshot.png)
 
 [Why Trotter](#why-trotter) · [Screenshots](#screenshots) · [Get started](#get-started) · [Make it yours](#make-it-yours) · [Example site](#example-site)
 
@@ -25,23 +25,23 @@ The extras stay quiet until you want them. A photo gallery with city filters and
 
 | Light | Dark |
 | --- | --- |
-| ![Homepage in light mode](images/example-home-light.png) | ![Homepage in dark mode](images/example-home-dark.png) |
+| ![Homepage in light mode](https://raw.githubusercontent.com/suntan6z/trotter/main/images/example-home-light.png) | ![Homepage in dark mode](https://raw.githubusercontent.com/suntan6z/trotter/main/images/example-home-dark.png) |
 
 ### Blog
 
-![Blog list](images/example-blog.png)
+![Blog list](https://raw.githubusercontent.com/suntan6z/trotter/main/images/example-blog.png)
 
 ### Article
 
-![Article page](images/example-article.png)
+![Article page](https://raw.githubusercontent.com/suntan6z/trotter/main/images/example-article.png)
 
 ### Gallery
 
-![Photo gallery](images/example-gallery.png)
+![Photo gallery](https://raw.githubusercontent.com/suntan6z/trotter/main/images/example-gallery.png)
 
 ### Now
 
-![Now page](images/example-now.png)
+![Now page](https://raw.githubusercontent.com/suntan6z/trotter/main/images/example-now.png)
 
 ## Features
 
