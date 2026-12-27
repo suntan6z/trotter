@@ -1,6 +1,6 @@
 baseURL = "https://example.com"
 title = "Example"
-theme = "hugo-theme"
+theme = "trotter"
 themesDir = "../.."
 
 defaultContentLanguage = "en"
@@ -42,7 +42,7 @@ enableRobotsTXT = true
     label = "English"
     weight = 1
     [languages.en.params]
-      description = "An example site using hugo-theme."
+      description = "An example site using Trotter."
     [languages.en.menus]
       [[languages.en.menus.main]]
         name = "About"

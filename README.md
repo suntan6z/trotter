@@ -1,27 +1,23 @@
-# hugo-theme
+# Trotter
 
-**A personal site theme for [Hugo](https://gohugo.io/).** Homepage, blog, optional photo gallery, optional Now page, search, dark mode, and a multilingual UI.
+**A Hugo theme for a personal site with a front door.** A portrait homepage, a blog made for reading, dark mode, search, and room for photos, a Now page, and a multilingual UI.
 
 [![Minimum Hugo Version](https://img.shields.io/static/v1?label=Hugo&message=0.146.0%2B&color=blue&logo=hugo)](https://github.com/gohugoio/hugo/releases)
-[![License](https://img.shields.io/github/license/suntan6z/hugo-theme)](https://github.com/suntan6z/hugo-theme/blob/main/LICENSE)
+[![License](https://img.shields.io/github/license/suntan6z/trotter)](https://github.com/suntan6z/trotter/blob/main/LICENSE)
 
-![hugo-theme homepage](https://raw.githubusercontent.com/suntan6z/hugo-theme/main/images/example-screenshot.png)
+![Trotter homepage](images/example-screenshot.png)
 
-[Features](#features) · [Screenshots](#screenshots) · [Installation](#installation) · [Configuration](#configuration) · [Example site](#example-site)
+[Why Trotter](#why-trotter) · [Screenshots](#screenshots) · [Get started](#get-started) · [Make it yours](#make-it-yours) · [Example site](#example-site)
 
-The screenshots are from the example site in this repository. Personal photos and copy are not included.
+Trotter builds the site you send when someone asks who you are: a greeting, a face, recent writing, and a way to get in touch. The screenshots come from the example site in this repository. Drop in your portrait, your name, and your articles, and the same layout becomes yours.
 
-## Features
+## Why Trotter
 
-- Homepage with hero photo, optional quote, and optional résumé button
-- Blog list with category filters, article pages, related posts, and a table of contents
-- Optional photo gallery with city filters and a lightbox
-- Optional Now page
-- Client-side search
-- Light and dark mode, including a manual toggle
-- English, French, and Italian interface strings
-- Responsive layout
-- RSS, sitemap, and Open Graph tags
+The look is warm paper, a wine accent, and two self-hosted typefaces: **Fraunces** for headings, **DM Sans** for everything else. Light and dark mode both ship, with a toggle for readers who want to choose.
+
+The homepage is a front door. The blog is a place to sit with a piece of writing: category filters, a table of contents, related posts, share buttons, and a reading progress bar. Search covers articles and pages.
+
+The extras stay quiet until you want them. A photo gallery with city filters and a lightbox. A Now page. A quote. A résumé button. A newsletter box. English, French, and Italian interface strings, ready to extend.
 
 ## Screenshots
 
@@ -29,35 +25,45 @@ The screenshots are from the example site in this repository. Personal photos an
 
 | Light | Dark |
 | --- | --- |
-| ![Homepage in light mode](https://raw.githubusercontent.com/suntan6z/hugo-theme/main/images/example-home-light.png) | ![Homepage in dark mode](https://raw.githubusercontent.com/suntan6z/hugo-theme/main/images/example-home-dark.png) |
+| ![Homepage in light mode](images/example-home-light.png) | ![Homepage in dark mode](images/example-home-dark.png) |
 
 ### Blog
 
-![Blog list](https://raw.githubusercontent.com/suntan6z/hugo-theme/main/images/example-blog.png)
+![Blog list](images/example-blog.png)
 
 ### Article
 
-![Article page](https://raw.githubusercontent.com/suntan6z/hugo-theme/main/images/example-article.png)
+![Article page](images/example-article.png)
 
 ### Now
 
-![Now page](https://raw.githubusercontent.com/suntan6z/hugo-theme/main/images/example-now.png)
+![Now page](images/example-now.png)
 
-## Installation
+## Features
+
+- Homepage with a hero portrait, optional quote, and optional résumé button
+- Blog list with category filters, article pages, related posts, and a table of contents
+- Optional photo gallery with city filters, a swipeable strip, and a lightbox
+- Optional Now page, after the idea from [Derek Sivers](https://sive.rs/now)
+- Client-side search with filters
+- Light and dark mode, including a manual toggle
+- English, French, and Italian interface strings
+- Responsive layout
+- RSS, sitemap, Open Graph tags, and a small RSS helper for readers
+
+## Get started
 
 Hugo 0.146 or later, extended edition.
 
 ```bash
-git submodule add https://github.com/suntan6z/hugo-theme.git themes/hugo-theme
+git submodule add https://github.com/suntan6z/trotter.git themes/trotter
 ```
 
 In the site's `hugo.toml`:
 
 ```toml
-theme = "hugo-theme"
+theme = "trotter"
 ```
-
-## Configuration
 
 Hugo does not copy `[outputs]`, `[frontmatter]`, `[related]`, or `enableRobotsTXT` from a theme. A consuming site needs at least:
 
@@ -89,12 +95,23 @@ enableRobotsTXT = true
 
 The custom output formats themselves (`BUILDINFO`, `SEARCHINDEX`, `ROBOTS`, RSS `feed.xml`) are defined in the theme and do merge.
 
-Put the hero photo in `assets/img/hero.webp` and `assets/img/hero.jpeg`, and the logo in `static/img/logo.svg`. Site files override theme files of the same path.
+## Make it yours
 
-## Optional features
+Site files override theme files of the same path.
+
+| What | Where |
+| --- | --- |
+| Site title, author, description | `hugo.toml` |
+| Greeting and homepage copy | `i18n/en.toml` (`hero_heading`, `hero_intro`) and the matching French and Italian files |
+| Portrait | `assets/img/hero.webp` and `assets/img/hero.jpeg` |
+| Logo | `static/img/logo.svg` and `static/img/footer.svg` |
+| Social links | `params.linkedin`, `params.mastodon`, `params.github`, `params.trakt`, `params.applemusic` |
+| Blog filters | `params.categories`, using the same English keys as article front matter |
+
+### Optional features
 
 | Feature | How to turn it on |
-|---|---|
+| --- | --- |
 | Quote | `params.quote` (and optionally `quoteAuthor`, `quoteArticle`) |
 | Résumé button | `params.resumeUrl` |
 | Gallery | `data/gallery_cities.json` plus headless `content/gallery/<slug>/` bundles |
@@ -105,21 +122,18 @@ Put the hero photo in `assets/img/hero.webp` and `assets/img/hero.jpeg`, and the
 | Analytics | `params.litlyxProjectId` and `params.litlyxBrokerHost` |
 | Search-console tags | `params.googleSiteVerification`, `params.bingSiteVerification` |
 
-`params.categories` is the list of blog filter keys. Keep the same English values in article front matter.
-
 ## Example site
 
-```bash
-hugo server --source exampleSite --themesDir ../.. --theme hugo-theme
-```
-
-From this repository that is:
+Clone this repository and run the bundled example:
 
 ```bash
-cd exampleSite
-hugo server --themesDir ../.. --theme hugo-theme
+git clone https://github.com/suntan6z/trotter.git trotter
+cd trotter/exampleSite
+hugo server --themesDir ../.. --theme trotter
 ```
+
+Hugo looks up a theme by folder name, so `--theme` must match the directory this repository is checked out as.
 
 ## License
 
-hugo-theme is licensed under the MIT license. See [LICENSE](LICENSE).
+Trotter is released under the MIT license. See [LICENSE](LICENSE).
