@@ -1,10 +1,49 @@
 # hugo-theme
 
-A Hugo theme for a personal site: homepage, blog, optional photo gallery, optional Now page, search, dark mode, and multilingual UI.
+**A personal site theme for [Hugo](https://gohugo.io/).** Homepage, blog, optional photo gallery, optional Now page, search, dark mode, and a multilingual UI.
 
-This is the working name. Personal photos and copy from [example.com](https://example.com) are not included.
+[![Minimum Hugo Version](https://img.shields.io/static/v1?label=Hugo&message=0.146.0%2B&color=blue&logo=hugo)](https://github.com/gohugoio/hugo/releases)
+[![License](https://img.shields.io/github/license/suntan6z/hugo-theme)](https://github.com/suntan6z/hugo-theme/blob/main/LICENSE)
 
-## Use it
+![hugo-theme homepage](https://raw.githubusercontent.com/suntan6z/hugo-theme/main/images/screenshot.png)
+
+[Demo](https://example.com) · [Features](#features) · [Screenshots](#screenshots) · [Installation](#installation) · [Configuration](#configuration)
+
+The screenshots are from the demo site. Personal photos and copy from that site are not part of the theme.
+
+## Features
+
+- Homepage with hero photo, optional quote, and optional résumé button
+- Blog list with category filters, article pages, related posts, and a table of contents
+- Optional photo gallery with city filters and a lightbox
+- Optional Now page
+- Client-side search
+- Light and dark mode, including a manual toggle
+- English, French, and Italian interface strings
+- Responsive layout
+- RSS, sitemap, and Open Graph tags
+
+## Screenshots
+
+### Homepage
+
+| Light | Dark |
+| --- | --- |
+| ![Homepage in light mode](https://raw.githubusercontent.com/suntan6z/hugo-theme/main/images/home-light.png) | ![Homepage in dark mode](https://raw.githubusercontent.com/suntan6z/hugo-theme/main/images/home-dark.png) |
+
+### Blog
+
+![Blog list](https://raw.githubusercontent.com/suntan6z/hugo-theme/main/images/blog.png)
+
+### Article
+
+![Article page](https://raw.githubusercontent.com/suntan6z/hugo-theme/main/images/article.png)
+
+### Now
+
+![Now page](https://raw.githubusercontent.com/suntan6z/hugo-theme/main/images/now.png)
+
+## Installation
 
 Hugo 0.146 or later, extended edition.
 
@@ -17,6 +56,8 @@ In the site's `hugo.toml`:
 ```toml
 theme = "hugo-theme"
 ```
+
+## Configuration
 
 Hugo does not copy `[outputs]`, `[frontmatter]`, `[related]`, or `enableRobotsTXT` from a theme. A consuming site needs at least:
 
@@ -78,6 +119,10 @@ From this repository that is:
 cd exampleSite
 hugo server --themesDir ../.. --theme hugo-theme
 ```
+
+## License
+
+hugo-theme is licensed under the MIT license. See [LICENSE](LICENSE).
 
 ## Credit
 
