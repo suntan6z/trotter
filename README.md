@@ -7,9 +7,9 @@
 
 ![hugo-theme homepage](https://raw.githubusercontent.com/suntan6z/hugo-theme/main/images/screenshot.png)
 
-[Demo](https://example.com) · [Features](#features) · [Screenshots](#screenshots) · [Installation](#installation) · [Configuration](#configuration)
+[Features](#features) · [Screenshots](#screenshots) · [Installation](#installation) · [Configuration](#configuration) · [Example site](#example-site)
 
-The screenshots are from the demo site. Personal photos and copy from that site are not part of the theme.
+The screenshots are from the example site in this repository. Personal photos and copy are not included.
 
 ## Features
 
