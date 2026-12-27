@@ -250,7 +250,7 @@ if (document.getElementById('contact-form')) {
   function updateTime() {
     const el = document.getElementById('local-time');
     if (!el) return;
-    el.textContent = new Date().toLocaleTimeString('en-GB', { timeZone: 'UTC', hour: '2-digit', minute: '2-digit' }) + '';
+    el.textContent = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
   }
   updateTime();
   setInterval(updateTime, 1000);

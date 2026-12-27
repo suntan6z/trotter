@@ -123,7 +123,3 @@ hugo server --themesDir ../.. --theme hugo-theme
 ## License
 
 hugo-theme is licensed under the MIT license. See [LICENSE](LICENSE).
-
-## Credit
-
-If you use this theme, please link back to [example.com](https://example.com).
